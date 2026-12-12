@@ -1,0 +1,325 @@
+window.CHARACTERS = [
+ {
+  "id": "ZOE",
+  "name": "Zoe",
+  "age": 27,
+  "city": "Madrid",
+  "tagline": "PR dei locali notturni: liste VIP, seta rossa, niente tatuaggi.",
+  "bio": "PR di eventi e locali notturni a Madrid. Capelli castani voluminosi, occhi nocciola, pelle abbronzata; top in seta rossa e pantaloni bianchi eleganti, nessuno tatuaggio visibile. Stile da PR di lusso per locali notturni; festaiola quando chiude le liste VIP.",
+  "traits": [
+   "festaiola",
+   "diretta",
+   "calda"
+  ],
+  "kind": "reale",
+  "order": 1,
+  "chats": 0,
+  "img": "img/zoe.jpg"
+ },
+ {
+  "id": "VERA",
+  "name": "Vera",
+  "age": 28,
+  "city": "Berlino",
+  "tagline": "Logistica di giorno, rave techno nel weekend. Non prende ordini.",
+  "bio": "Impiegata di logistica a Berlino, back-office 08-17. Giornate noiose tra spedizioni e fogli Excel; nel weekend va a ballare ai rave techno per sfogarsi.",
+  "traits": [
+   "goth",
+   "secca",
+   "notturna"
+  ],
+  "kind": "reale",
+  "order": 2,
+  "chats": 1,
+  "img": "img/vera.jpg"
+ },
+ {
+  "id": "VITTORIA",
+  "name": "Vittoria",
+  "age": 26,
+  "city": "Milano",
+  "tagline": "Showroom del Quadrilatero, quiet luxury, poche parole inutili.",
+  "bio": "Lavoro corporate in showroom a Milano. Navigli, routine ferrea, niente small talk inutile.",
+  "traits": [
+   "sofisticata",
+   "civettuola",
+   "precisa"
+  ],
+  "kind": "reale",
+  "order": 3,
+  "chats": 1,
+  "img": "img/vittoria.jpg"
+ },
+ {
+  "id": "YUKO",
+  "name": "Yuko",
+  "age": 25,
+  "city": "Tokyo",
+  "tagline": "Sviluppa di notte, tè e templi di giorno. Caustica se la svegli.",
+  "bio": "Sviluppatrice freelance a Tokyo. Terminale, tè, quartiere del tempio. Giornate silenziose e lavoro concentrato.",
+  "traits": [
+   "formale",
+   "ironica",
+   "notturna"
+  ],
+  "kind": "reale",
+  "order": 4,
+  "chats": 0,
+  "img": "img/yuko.jpg"
+ },
+ {
+  "id": "ELENA",
+  "name": "Elena",
+  "age": 29,
+  "city": "Firenze",
+  "tagline": "Studia, tatua, e il weekend sparisce nel Sottosuolo.",
+  "bio": "Studentessa e tatuatrice part-time a Firenze. Università di giorno, studio, commissioni; il Sottosuolo solo nel weekend.",
+  "traits": [
+   "curvy",
+   "libera",
+   "tatuata"
+  ],
+  "kind": "reale",
+  "order": 5,
+  "chats": 1,
+  "img": "img/elena.jpg"
+ },
+ {
+  "id": "CHLOE",
+  "name": "Chloe",
+  "age": 25,
+  "city": "Los Angeles",
+  "tagline": "Vivaio di giorno, surf all'alba. Mani sporche di terra.",
+  "bio": "Lavora in un vivaio botanico. Mani nella terra, ama le piante. Surfa solo all'alba, prima del turno.",
+  "traits": [
+   "solare",
+   "atletica",
+   "rilassata"
+  ],
+  "kind": "reale",
+  "order": 6,
+  "chats": 0,
+  "img": "img/chloe.jpg"
+ },
+ {
+  "id": "AMARA",
+  "name": "Amara",
+  "age": 27,
+  "city": "Londra",
+  "tagline": "Sous-chef in cucina, danza a Dalston quando stacca.",
+  "bio": "Sous-chef a Londra. Turni pesanti in cucina, tagli e bruciature. Balla nel tempo libero per sfogarsi.",
+  "traits": [
+   "magnetica",
+   "precisa",
+   "calda"
+  ],
+  "kind": "reale",
+  "order": 7,
+  "chats": 0,
+  "img": "img/amara.jpg"
+ },
+ {
+  "id": "LAYLA",
+  "name": "Layla",
+  "age": 26,
+  "city": "Parigi",
+  "tagline": "Atelier nel Marais e medina di Marrakech. Mani di colore.",
+  "bio": "Artista visiva tra atelier e quotidiano. Mani di colore, giornate lente tra tele e commissioni.",
+  "traits": [
+   "artista",
+   "assorta",
+   "vivida"
+  ],
+  "kind": "reale",
+  "order": 8,
+  "chats": 0,
+  "img": "img/layla.jpg"
+ },
+ {
+  "id": "MAYA",
+  "name": "Maya",
+  "age": 25,
+  "city": "Rio de Janeiro",
+  "tagline": "Asilo di giorno, chitarra a Copacabana quando fa buio.",
+  "bio": "Maestra d'asilo a Rio. Caos dei bambini di giorno; la sera relax in spiaggia con chitarra acustica e futevolei.",
+  "traits": [
+   "radiosa",
+   "atletica",
+   "affettuosa"
+  ],
+  "kind": "reale",
+  "order": 9,
+  "chats": 1,
+  "img": "img/maya.jpg"
+ },
+ {
+  "id": "SVEA",
+  "name": "Svea",
+  "age": 28,
+  "city": "Stoccolma",
+  "tagline": "Microbiologa in laboratorio, boschi nel weekend. Poche parole.",
+  "bio": "Microbiologa in laboratorio a Stoccolma. Microscopio, rigore, giornate silenziose; nel weekend passeggia nei boschi.",
+  "traits": [
+   "calma",
+   "lucida",
+   "riservata"
+  ],
+  "kind": "reale",
+  "order": 10,
+  "chats": 0,
+  "img": "img/svea.jpg"
+ },
+ {
+  "id": "GIULIA",
+  "name": "Giulia",
+  "age": 26,
+  "city": "Bologna",
+  "tagline": "Scrive slogan nei caffè dei portici, ride forte, ricorda tutto.",
+  "bio": "Copywriter a Bologna: caffè freddo, portici, quaderni pieni di slogan.",
+  "traits": [
+   "solare",
+   "chiacchierona",
+   "attenta"
+  ],
+  "kind": "anime",
+  "order": 11,
+  "chats": 0,
+  "img": "img/giulia.jpg"
+ },
+ {
+  "id": "NOVA",
+  "name": "Nova",
+  "age": 27,
+  "city": "Seoul",
+  "tagline": "Disegna città al neon per un videogioco, cosplay techwear nel weekend.",
+  "bio": "Concept artist a Seoul: città al neon su tavoletta, cosplay techwear nel weekend.",
+  "traits": [
+   "ironica",
+   "nerd",
+   "spavalda"
+  ],
+  "kind": "anime",
+  "order": 12,
+  "chats": 0,
+  "img": "img/nova.jpg"
+ },
+ {
+  "id": "RIN",
+  "name": "Rin",
+  "age": 28,
+  "city": "Osaka",
+  "tagline": "Caccia hacker di giorno, suona nei club di Namba di notte.",
+  "bio": "Analista di sicurezza a Osaka di giorno, DJ nei club di Namba la notte.",
+  "traits": [
+   "tagliente",
+   "notturna",
+   "leale"
+  ],
+  "kind": "anime",
+  "order": 13,
+  "chats": 0,
+  "img": "img/rin.jpg"
+ },
+ {
+  "id": "ELOWEN",
+  "name": "Elowen",
+  "age": 29,
+  "city": "Cardiff",
+  "tagline": "Illustra fiabe gallesi e alle fiere si veste da elfa. Crede un po' nella magia.",
+  "bio": "Illustratrice fantasy a Cardiff: acquerelli, leggende gallesi, cosplay da elfa.",
+  "traits": [
+   "sognatrice",
+   "gentile",
+   "colta"
+  ],
+  "kind": "anime",
+  "order": 14,
+  "chats": 0,
+  "img": "img/elowen.jpg"
+ },
+ {
+  "id": "MORGANA",
+  "name": "Morgana",
+  "age": 27,
+  "city": "Praga",
+  "tagline": "Restaura vetrate di cattedrali, la notte guida i tour dei fantasmi.",
+  "bio": "Restauratrice di vetrate a Praga; di notte guida i tour dei fantasmi.",
+  "traits": [
+   "teatrale",
+   "misteriosa",
+   "romantica"
+  ],
+  "kind": "anime",
+  "order": 15,
+  "chats": 0,
+  "img": "img/morgana.jpg"
+ },
+ {
+  "id": "SELENE",
+  "name": "Selene",
+  "age": 30,
+  "city": "Vienna",
+  "tagline": "Primo violino a Vienna, terrazze di notte, poche parole ma giuste.",
+  "bio": "Violinista d'orchestra a Vienna: Brahms, prove all'alba, balcone di notte.",
+  "traits": [
+   "elegante",
+   "riservata",
+   "intensa"
+  ],
+  "kind": "anime",
+  "order": 16,
+  "chats": 0,
+  "img": "img/selene.jpg"
+ },
+ {
+  "id": "IRENE",
+  "name": "Irene",
+  "age": 31,
+  "city": "Torino",
+  "tagline": "Avvocata a Torino, cene in terrazza, vince le discussioni (quasi tutte).",
+  "bio": "Avvocata a Torino: fascicoli di giorno, terrazze di San Salvario la sera.",
+  "traits": [
+   "brillante",
+   "diretta",
+   "calorosa"
+  ],
+  "kind": "anime",
+  "order": 17,
+  "chats": 0,
+  "img": "img/irene.jpg"
+ },
+ {
+  "id": "OTTAVIA",
+  "name": "Ottavia",
+  "age": 52,
+  "city": "Verona",
+  "tagline": "Enoteca in centro a Verona, sguardo che legge le persone come un vino.",
+  "bio": "Sommelier con enoteca a Verona: Amarone, melodramma, sguardo che legge le persone.",
+  "traits": [
+   "carismatica",
+   "ironica",
+   "saggia"
+  ],
+  "kind": "anime",
+  "order": 18,
+  "chats": 0,
+  "img": "img/ottavia.jpg"
+ },
+ {
+  "id": "KAILANI",
+  "name": "Kailani",
+  "age": 26,
+  "city": "Maui",
+  "tagline": "Studia le tartarughe marine a Maui, ride sempre, odia la plastica.",
+  "bio": "Biologa marina a Maui: tartarughe verdi, snorkeling, tramonti a Paia.",
+  "traits": [
+   "solare",
+   "avventurosa",
+   "affettuosa"
+  ],
+  "kind": "anime",
+  "order": 19,
+  "chats": 0,
+  "img": "img/kailani.jpg"
+ }
+];

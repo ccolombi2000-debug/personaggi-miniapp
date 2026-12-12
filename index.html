@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Personaggi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="data.js"></script>
+<style>
+  :root {
+    --bg: #16181e; --panel: #23252d; --card: #262830; --chip: #31343e;
+    --text: #f2f3f7; --muted: #a5a9b6; --accent: #2a84e6; --line: #2e313a;
+    --anime: #d656a0; --real: #40a078;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.35 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 14px 0; }
+  .search { display: flex; align-items: center; gap: 10px; background: var(--panel);
+    border-radius: 14px; padding: 11px 14px; }
+  .search input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font-size: 16px; }
+  .search svg { flex: none; opacity: .7; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--chip);
+    color: var(--text); font-size: 15px; font-weight: 600; }
+  .chip.on { background: var(--accent); }
+  main { padding: 4px 14px 90px; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding-top: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    text-align: left; color: inherit; padding: 0; font: inherit; position: relative; }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; background: var(--chip); }
+  .card .body { padding: 9px 11px 11px; }
+  .card h3 { margin: 0 0 3px; font-size: 16px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13px; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 35px; }
+  .meta { display: inline-flex; gap: 6px; margin-top: 8px; padding: 4px 9px; border-radius: 9px;
+    background: var(--chip); color: var(--muted); font-size: 12px; font-weight: 600; }
+  .badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; letter-spacing: .3px; }
+  .badge.anime { background: var(--anime); } .badge.reale { background: var(--real); }
+  .star { position: absolute; top: 6px; right: 8px; font-size: 18px; text-shadow: 0 1px 3px #000; }
+  .empty { color: var(--muted); text-align: center; padding: 48px 20px; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--panel);
+    border-top: 1px solid var(--line); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+  nav button { flex: 1; background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; }
+  nav button.on { color: var(--accent); }
+  nav .ico { display: block; font-size: 21px; margin-bottom: 2px; }
+  .sheet { position: fixed; inset: 0; background: var(--bg); z-index: 10; overflow-y: auto; display: none; }
+  .sheet.open { display: block; }
+  .sheet img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; display: block; }
+  .sheet .info { padding: 16px 16px 120px; }
+  .sheet h2 { margin: 0 0 4px; font-size: 24px; }
+  .sheet .sub { color: var(--muted); margin-bottom: 12px; }
+  .traits { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+  .traits span { background: var(--chip); border-radius: 999px; padding: 5px 11px; font-size: 13px; }
+  .actions { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 30%); display: flex; gap: 10px; }
+  .actions button { border: 0; border-radius: 14px; padding: 14px; font: inherit; font-weight: 700; font-size: 16px; }
+  .talk { flex: 1; background: var(--accent); color: #fff; }
+  .fav { background: var(--chip); color: var(--text); width: 56px; }
+  .back { position: fixed; top: 12px; left: 12px; z-index: 11; border: 0; border-radius: 999px; width: 40px; height: 40px;
+    background: rgba(0,0,0,.55); color: #fff; font-size: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <label class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Cerca un personaggio..." autocomplete="off">
+  </label>
+  <div class="chips" id="chips"></div>
+</header>
+<main><div class="grid" id="grid"></div><div class="empty" id="empty" hidden></div></main>
+<nav>
+  <button data-view="all" class="on"><span class="ico">🎭</span>Personaggi</button>
+  <button data-view="fav"><span class="ico">⭐</span>Preferiti</button>
+</nav>
+<section class="sheet" id="sheet">
+  <button class="back" id="back" aria-label="Indietro">‹</button>
+  <img id="s-img" alt="">
+  <div class="info">
+    <h2 id="s-name"></h2>
+    <div class="sub" id="s-sub"></div>
+    <div id="s-tag"></div>
+    <div class="traits" id="s-traits"></div>
+    <div class="sub" id="s-bio"></div>
+  </div>
+  <div class="actions"><button class="fav" id="s-fav">☆</button><button class="talk" id="s-talk"></button></div>
+</section>
+<script>
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const all = (window.CHARACTERS || []).slice().sort((a, b) => a.order - b.order);
+  const TABS = [["tutti", "Tutti"], ["popolari", "Popolari"], ["novita", "Novità"], ["anime", "Anime"], ["reali", "Reali"], ["preferiti", "Preferiti"]];
+  let tab = "tutti", query = "", favs = new Set(), current = null;
+
+  const store = {
+    load(cb) {
+      const done = (v) => { try { favs = new Set(JSON.parse(v || "[]")); } catch (e) { favs = new Set(); } cb(); };
+      if (tg && tg.CloudStorage && tg.initData) tg.CloudStorage.getItem("favs", (err, v) => done(err ? localStorage.getItem("favs") : v));
+      else done(localStorage.getItem("favs"));
+    },
+    save() {
+      const v = JSON.stringify([...favs]);
+      localStorage.setItem("favs", v);
+      if (tg && tg.CloudStorage && tg.initData) tg.CloudStorage.setItem("favs", v);
+    }
+  };
+
+  function list() {
+    let items = all;
+    if (tab === "anime") items = items.filter(c => c.kind === "anime");
+    if (tab === "reali") items = items.filter(c => c.kind === "reale");
+    if (tab === "preferiti") items = items.filter(c => favs.has(c.id));
+    if (tab === "popolari") items = items.slice().sort((a, b) => b.chats - a.chats || a.order - b.order);
+    if (tab === "novita") { const fresh = items.filter(c => c.kind === "anime"); items = (fresh.length ? fresh : items).slice().reverse(); }
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (words.length) items = items.filter(c => {
+      const hay = [c.name, c.city, c.tagline, c.traits.join(" "), c.kind].join(" ").toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+    return items;
+  }
+
+  function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  function renderChips() {
+    const box = document.getElementById("chips"); box.innerHTML = "";
+    TABS.forEach(([key, label]) => {
+      const b = el("button", "chip" + (key === tab ? " on" : ""), label);
+      b.onclick = () => { tab = key; syncNav(); render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function render() {
+    renderChips();
+    const grid = document.getElementById("grid"), empty = document.getElementById("empty");
+    grid.innerHTML = "";
+    const items = list();
+    empty.hidden = items.length > 0;
+    empty.textContent = tab === "preferiti" && !query ? "Nessun preferito. Apri una scheda e tocca ☆." : "Nessun personaggio trovato.";
+    items.forEach(c => {
+      const card = el("button", "card");
+      const img = el("img"); img.src = c.img; img.alt = c.name; img.loading = "lazy";
+      img.style.objectPosition = c.kind === "anime" ? "50% 42%" : "50% 12%";
+      card.appendChild(img);
+      card.appendChild(el("span", "badge " + c.kind, c.kind === "anime" ? "ANIME" : "REALE"));
+      if (favs.has(c.id)) card.appendChild(el("span", "star", "⭐"));
+      const body = el("div", "body");
+      body.appendChild(el("h3", null, c.name + ", " + c.age));
+      body.appendChild(el("p", null, c.tagline));
+      body.appendChild(el("span", "meta", c.city + (c.chats > 0 ? " · 💬 " + c.chats + " chat" : "")));
+      card.appendChild(body);
+      card.onclick = () => open(c);
+      grid.appendChild(card);
+    });
+  }
+
+  function open(c) {
+    current = c;
+    document.getElementById("s-img").src = c.img;
+    document.getElementById("s-name").textContent = c.name + ", " + c.age;
+    document.getElementById("s-sub").textContent = c.city + " · " + (c.kind === "anime" ? "🌸 Anime" : "📷 Reale") + (c.chats > 0 ? " · 💬 " + c.chats + " chat" : "");
+    document.getElementById("s-tag").textContent = c.tagline;
+    const tr = document.getElementById("s-traits"); tr.innerHTML = "";
+    c.traits.forEach(t => tr.appendChild(el("span", null, t)));
+    document.getElementById("s-bio").textContent = c.bio !== c.tagline ? c.bio : "";
+    document.getElementById("s-talk").textContent = "💬 Parla con " + c.name;
+    document.getElementById("s-fav").textContent = favs.has(c.id) ? "⭐" : "☆";
+    document.getElementById("sheet").classList.add("open");
+    window.scrollTo(0, 0);
+    if (tg && tg.BackButton) tg.BackButton.show();
+  }
+
+  function close() {
+    document.getElementById("sheet").classList.remove("open");
+    if (tg && tg.BackButton) tg.BackButton.hide();
+    render();
+  }
+
+  function syncNav() {
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", (b.dataset.view === "fav") === (tab === "preferiti")));
+  }
+
+  document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+  document.getElementById("back").onclick = close;
+  document.getElementById("s-fav").onclick = () => {
+    if (!current) return;
+    favs.has(current.id) ? favs.delete(current.id) : favs.add(current.id);
+    store.save();
+    document.getElementById("s-fav").textContent = favs.has(current.id) ? "⭐" : "☆";
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged();
+  };
+  document.getElementById("s-talk").onclick = () => {
+    if (!current) return;
+    const payload = JSON.stringify({ pick: current.id });
+    if (tg && tg.initData) { tg.sendData(payload); }
+    else { document.getElementById("s-talk").textContent = "Aperto fuori da Telegram: scelta " + current.name; window.lastPick = payload; }
+  };
+  document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab = b.dataset.view === "fav" ? "preferiti" : "tutti"; syncNav(); close(); });
+  if (tg) {
+    tg.ready(); tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor("#16181e");
+    if (tg.setBackgroundColor) tg.setBackgroundColor("#16181e");
+    if (tg.BackButton) tg.BackButton.onClick(close);
+  }
+  store.load(render);
+})();
+</script>
+</body>
+</html>
