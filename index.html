@@ -91,6 +91,10 @@
 <script>
 (function () {
   const tg = window.Telegram && window.Telegram.WebApp;
+  // Aperta dal pulsante della tastiera, Telegram lascia vuoto initData: dentro
+  // Telegram lo si riconosce dalla piattaforma, che fuori vale "unknown".
+  const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
+  const cloud = inTelegram && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9");
   const all = (window.CHARACTERS || []).slice().sort((a, b) => a.order - b.order);
   const TABS = [["tutti", "Tutti"], ["popolari", "Popolari"], ["novita", "Novità"], ["anime", "Anime"], ["reali", "Reali"], ["preferiti", "Preferiti"]];
   let tab = "tutti", query = "", favs = new Set(), current = null;
@@ -98,13 +102,13 @@
   const store = {
     load(cb) {
       const done = (v) => { try { favs = new Set(JSON.parse(v || "[]")); } catch (e) { favs = new Set(); } cb(); };
-      if (tg && tg.CloudStorage && tg.initData) tg.CloudStorage.getItem("favs", (err, v) => done(err ? localStorage.getItem("favs") : v));
+      if (cloud) tg.CloudStorage.getItem("favs", (err, v) => done(err ? localStorage.getItem("favs") : v));
       else done(localStorage.getItem("favs"));
     },
     save() {
       const v = JSON.stringify([...favs]);
       localStorage.setItem("favs", v);
-      if (tg && tg.CloudStorage && tg.initData) tg.CloudStorage.setItem("favs", v);
+      if (cloud) tg.CloudStorage.setItem("favs", v);
     }
   };
 
@@ -196,7 +200,7 @@
   document.getElementById("s-talk").onclick = () => {
     if (!current) return;
     const payload = JSON.stringify({ pick: current.id });
-    if (tg && tg.initData) { tg.sendData(payload); }
+    if (inTelegram) { tg.sendData(payload); }
     else { document.getElementById("s-talk").textContent = "Aperto fuori da Telegram: scelta " + current.name; window.lastPick = payload; }
   };
   document.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab = b.dataset.view === "fav" ? "preferiti" : "tutti"; syncNav(); close(); });
