@@ -13,7 +13,7 @@ window.CHARACTERS = [
   ],
   "kind": "reale",
   "order": 1,
-  "chats": 0,
+  "chats": 1,
   "img": "img/zoe.jpg"
  },
  {
