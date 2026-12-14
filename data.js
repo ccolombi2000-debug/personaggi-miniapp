@@ -472,7 +472,7 @@ window.CHARACTERS = [
   ],
   "kind": "anime",
   "order": 28,
-  "chats": 0,
+  "chats": 1,
   "img": "img/elisa.jpg"
  },
  {
