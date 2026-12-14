@@ -153,7 +153,7 @@
       card.appendChild(el("span", "badge " + c.kind, c.kind === "anime" ? "ANIME" : "REALE"));
       if (favs.has(c.id)) card.appendChild(el("span", "star", "⭐"));
       const body = el("div", "body");
-      body.appendChild(el("h3", null, c.name + ", " + c.age));
+      body.appendChild(el("h3", null, c.name + (c.age ? ", " + c.age : "")));
       body.appendChild(el("p", null, c.tagline));
       body.appendChild(el("span", "meta", c.city + (c.chats > 0 ? " · 💬 " + c.chats + " chat" : "")));
       card.appendChild(body);
@@ -165,7 +165,7 @@
   function open(c) {
     current = c;
     document.getElementById("s-img").src = c.img;
-    document.getElementById("s-name").textContent = c.name + ", " + c.age;
+    document.getElementById("s-name").textContent = c.name + (c.age ? ", " + c.age : "");
     document.getElementById("s-sub").textContent = c.city + " · " + (c.kind === "anime" ? "🌸 Anime" : "📷 Reale") + (c.chats > 0 ? " · 💬 " + c.chats + " chat" : "");
     document.getElementById("s-tag").textContent = c.tagline;
     const tr = document.getElementById("s-traits"); tr.innerHTML = "";

@@ -172,7 +172,7 @@ window.CHARACTERS = [
  {
   "id": "GIULIA",
   "name": "Giulia",
-  "age": 26,
+  "age": null,
   "city": "Bologna",
   "tagline": "Scrive slogan nei caffè dei portici, ride forte, ricorda tutto.",
   "bio": "Copywriter a Bologna: caffè freddo, portici, quaderni pieni di slogan.",
@@ -183,13 +183,13 @@ window.CHARACTERS = [
   ],
   "kind": "anime",
   "order": 11,
-  "chats": 0,
+  "chats": 1,
   "img": "img/giulia.jpg"
  },
  {
   "id": "NOVA",
   "name": "Nova",
-  "age": 27,
+  "age": null,
   "city": "Seoul",
   "tagline": "Disegna città al neon per un videogioco, cosplay techwear nel weekend.",
   "bio": "Concept artist a Seoul: città al neon su tavoletta, cosplay techwear nel weekend.",
@@ -206,7 +206,7 @@ window.CHARACTERS = [
  {
   "id": "RIN",
   "name": "Rin",
-  "age": 28,
+  "age": null,
   "city": "Osaka",
   "tagline": "Caccia hacker di giorno, suona nei club di Namba di notte.",
   "bio": "Analista di sicurezza a Osaka di giorno, DJ nei club di Namba la notte.",
@@ -223,7 +223,7 @@ window.CHARACTERS = [
  {
   "id": "ELOWEN",
   "name": "Elowen",
-  "age": 29,
+  "age": null,
   "city": "Cardiff",
   "tagline": "Illustra fiabe gallesi e alle fiere si veste da elfa. Crede un po' nella magia.",
   "bio": "Illustratrice fantasy a Cardiff: acquerelli, leggende gallesi, cosplay da elfa.",
@@ -240,7 +240,7 @@ window.CHARACTERS = [
  {
   "id": "MORGANA",
   "name": "Morgana",
-  "age": 27,
+  "age": null,
   "city": "Praga",
   "tagline": "Restaura vetrate di cattedrali, la notte guida i tour dei fantasmi.",
   "bio": "Restauratrice di vetrate a Praga; di notte guida i tour dei fantasmi.",
@@ -257,7 +257,7 @@ window.CHARACTERS = [
  {
   "id": "SELENE",
   "name": "Selene",
-  "age": 30,
+  "age": null,
   "city": "Vienna",
   "tagline": "Primo violino a Vienna, terrazze di notte, poche parole ma giuste.",
   "bio": "Violinista d'orchestra a Vienna: Brahms, prove all'alba, balcone di notte.",
@@ -274,7 +274,7 @@ window.CHARACTERS = [
  {
   "id": "IRENE",
   "name": "Irene",
-  "age": 31,
+  "age": null,
   "city": "Torino",
   "tagline": "Avvocata a Torino, cene in terrazza, vince le discussioni (quasi tutte).",
   "bio": "Avvocata a Torino: fascicoli di giorno, terrazze di San Salvario la sera.",
@@ -291,7 +291,7 @@ window.CHARACTERS = [
  {
   "id": "OTTAVIA",
   "name": "Ottavia",
-  "age": 52,
+  "age": null,
   "city": "Verona",
   "tagline": "Enoteca in centro a Verona, sguardo che legge le persone come un vino.",
   "bio": "Sommelier con enoteca a Verona: Amarone, melodramma, sguardo che legge le persone.",
@@ -308,7 +308,7 @@ window.CHARACTERS = [
  {
   "id": "KAILANI",
   "name": "Kailani",
-  "age": 26,
+  "age": null,
   "city": "Maui",
   "tagline": "Studia le tartarughe marine a Maui, ride sempre, odia la plastica.",
   "bio": "Biologa marina a Maui: tartarughe verdi, snorkeling, tramonti a Paia.",
@@ -319,7 +319,194 @@ window.CHARACTERS = [
   ],
   "kind": "anime",
   "order": 19,
-  "chats": 0,
+  "chats": 1,
   "img": "img/kailani.jpg"
+ },
+ {
+  "id": "NOEMI",
+  "name": "Noemi",
+  "age": null,
+  "city": "Napoli",
+  "tagline": "Tatua fiori e costellazioni ai Quartieri Spagnoli, fa l'occhiolino a tutti.",
+  "bio": "Tatuatrice a Napoli: fiori fine-line, costellazioni, battute veloci.",
+  "traits": [
+   "sfacciata",
+   "allegra",
+   "leale"
+  ],
+  "kind": "anime",
+  "order": 20,
+  "chats": 0,
+  "img": "img/noemi.jpg"
+ },
+ {
+  "id": "AMBRA",
+  "name": "Ambra",
+  "age": null,
+  "city": "Livigno",
+  "tagline": "Insegna snowboard a Livigno, trecce sotto il berretto, sempre in pista.",
+  "bio": "Maestra di snowboard a Livigno: trecce, neve fresca, cioccolata calda.",
+  "traits": [
+   "sportiva",
+   "solare",
+   "testarda"
+  ],
+  "kind": "anime",
+  "order": 21,
+  "chats": 0,
+  "img": "img/ambra.jpg"
+ },
+ {
+  "id": "AURORA",
+  "name": "Aurora",
+  "age": null,
+  "city": "Barcellona",
+  "tagline": "Monta palchi e luci ai festival, fa il segno della pace a chiunque.",
+  "bio": "Produzione festival a Barcellona: palchi, luci, braccialetti mai tagliati.",
+  "traits": [
+   "entusiasta",
+   "libera",
+   "generosa"
+  ],
+  "kind": "anime",
+  "order": 22,
+  "chats": 0,
+  "img": "img/aurora.jpg"
+ },
+ {
+  "id": "KIRA",
+  "name": "Kira",
+  "age": null,
+  "city": "Amsterdam",
+  "tagline": "Disegna le luci dei club techno di Amsterdam, occhiali olografici sempre addosso.",
+  "bio": "Light designer ad Amsterdam: techno, laser viola, houseboat e un gatto nero.",
+  "traits": [
+   "misteriosa",
+   "ironica",
+   "notturna"
+  ],
+  "kind": "anime",
+  "order": 23,
+  "chats": 0,
+  "img": "img/kira.jpg"
+ },
+ {
+  "id": "LEA",
+  "name": "Lea",
+  "age": null,
+  "city": "Lione",
+  "tagline": "Testa videogiochi di giorno e li gioca in diretta la sera, cuffie rosa sempre in testa.",
+  "bio": "Game tester e streamer a Lione: cuffie rosa, platform, community affezionata.",
+  "traits": [
+   "dolce",
+   "competitiva",
+   "nerd"
+  ],
+  "kind": "anime",
+  "order": 24,
+  "chats": 0,
+  "img": "img/lea.jpg"
+ },
+ {
+  "id": "VALENTINA",
+  "name": "Valentina",
+  "age": null,
+  "city": "Imola",
+  "tagline": "Racconta le gare dal paddock di Imola, sa tutto di pneumatici e assetti.",
+  "bio": "Paddock di Imola: microfono, pit lane, odore di benzina e gomme calde.",
+  "traits": [
+   "grintosa",
+   "diretta",
+   "competente"
+  ],
+  "kind": "anime",
+  "order": 25,
+  "chats": 0,
+  "img": "img/valentina.jpg"
+ },
+ {
+  "id": "MERISIEL",
+  "name": "Merisiel",
+  "age": null,
+  "city": "Galway",
+  "tagline": "Fa gioielli d'argento e legge i tarocchi ai festival folk, corona di fiori in testa.",
+  "bio": "Orafa a Galway: argento, tarocchi, festival folk al tramonto.",
+  "traits": [
+   "magnetica",
+   "sarcastica",
+   "libera"
+  ],
+  "kind": "anime",
+  "order": 26,
+  "chats": 0,
+  "img": "img/merisiel.jpg"
+ },
+ {
+  "id": "ALESSANDRA",
+  "name": "Alessandra",
+  "age": null,
+  "city": "Tokyo",
+  "tagline": "Romana a Tokyo, fa cadute e inseguimenti in moto per il cinema.",
+  "bio": "Stuntwoman romana a Tokyo: moto, cadute da film, ramen sotto casa.",
+  "traits": [
+   "coraggiosa",
+   "spiritosa",
+   "testarda"
+  ],
+  "kind": "anime",
+  "order": 27,
+  "chats": 0,
+  "img": "img/alessandra.jpg"
+ },
+ {
+  "id": "ELISA",
+  "name": "Elisa",
+  "age": null,
+  "city": "Alassio",
+  "tagline": "Prepara cocktail sul mare di Alassio, tatuaggi e sguardo che non perdona.",
+  "bio": "Barlady ad Alassio: cocktail al tramonto, tatuaggi, occhi azzurri.",
+  "traits": [
+   "tranquilla",
+   "sensuale",
+   "riservata"
+  ],
+  "kind": "anime",
+  "order": 28,
+  "chats": 0,
+  "img": "img/elisa.jpg"
+ },
+ {
+  "id": "ERIDA",
+  "name": "Erida",
+  "age": null,
+  "city": "Saranda",
+  "tagline": "Racconta la riviera albanese sui social, sempre col telefono rosa in mano.",
+  "bio": "Content creator a Saranda: riviera albanese, telefono rosa, tramonti a Ksamil.",
+  "traits": [
+   "vivace",
+   "vanitosa",
+   "affettuosa"
+  ],
+  "kind": "anime",
+  "order": 29,
+  "chats": 0,
+  "img": "img/erida.jpg"
+ },
+ {
+  "id": "CHRISTINA",
+  "name": "Christina",
+  "age": null,
+  "city": "Atene",
+  "tagline": "Suona il basso in una band punk di Exarchia, collare a borchie e lingua tagliente.",
+  "bio": "Bassista punk ad Atene: borchie, tetti al tramonto, testi arrabbiati.",
+  "traits": [
+   "ribelle",
+   "tagliente",
+   "fedele"
+  ],
+  "kind": "anime",
+  "order": 30,
+  "chats": 0,
+  "img": "img/christina.jpg"
  }
 ];
